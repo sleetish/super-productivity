@@ -89,12 +89,14 @@ export class EnlargeImgDirective {
       this._hideImg();
     };
 
-    this.enlargedImgWrapperEl = this._htmlToElement(
-      `<div class="enlarged-image-wrapper"></div>`,
-    );
-    this.newImageEl = this._htmlToElement(
-      `<img src="${src}" class="enlarged-image" id=${LARGE_IMG_ID}>`,
-    );
+    this.enlargedImgWrapperEl = this._renderer.createElement('div');
+    this._renderer.addClass(this.enlargedImgWrapperEl, 'enlarged-image-wrapper');
+
+    this.newImageEl = this._renderer.createElement('img');
+    this._renderer.setAttribute(this.newImageEl, 'src', src);
+    this._renderer.addClass(this.newImageEl, 'enlarged-image');
+    this._renderer.setAttribute(this.newImageEl, 'id', LARGE_IMG_ID);
+
     this._renderer.appendChild(this.enlargedImgWrapperEl, this.newImageEl);
     this._renderer.appendChild(this.lightboxParentEl, this.enlargedImgWrapperEl);
     this.zoomMode = 0;
@@ -152,13 +154,6 @@ export class EnlargeImgDirective {
       'transform',
       `scale(1) translate3d(0, 0, 0)`,
     );
-  }
-
-  private _htmlToElement(html: string): HTMLElement {
-    const template = document.createElement('template');
-    html = html.trim(); // Never return a text node of whitespace as the result
-    template.innerHTML = html;
-    return template.content.firstChild as HTMLElement;
   }
 
   private _zoom(e: MouseEvent): void {

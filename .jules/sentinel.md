@@ -1,0 +1,4 @@
+## 2024-05-24 - Unsafe DOM Manipulation via string concatenation
+**Vulnerability:** Found `_htmlToElement` in `EnlargeImgDirective` which creates DOM elements (`<div class="enlarged-image-wrapper"></div>`, `<img src="${src}" class="enlarged-image" id=${LARGE_IMG_ID}>`) via string concatenation and assigning to `innerHTML`. This pattern enables DOM-based XSS when user-controlled strings (like the image URL) contain malicious elements.
+**Learning:** Using `innerHTML` to instantiate elements using string templates that interpolate variable attributes (like `src`) is extremely unsafe if the attributes are not pre-sanitized, as a malicious user can inject unexpected tags and event handlers.
+**Prevention:** Avoid creating DOM elements from strings. Instead, always use Angular's `Renderer2` to safely programmatically construct elements with `createElement`, and assign attributes and classes with `setAttribute` and `addClass`.
