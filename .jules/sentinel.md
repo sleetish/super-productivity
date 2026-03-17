@@ -1,0 +1,4 @@
+## 2024-03-24 - [Strict Allowlist for Electron shell.openExternal]
+**Vulnerability:** Remote Code Execution (RCE) / Arbitrary Code Execution via unvalidated URI schemes passed to `shell.openExternal()`. Denylists (blocking `javascript:`, `file:`, etc.) are insufficient due to countless dangerous OS-specific protocol handlers (e.g., `ms-msdt:`, `smb:`, `calculator:`).
+**Learning:** `shell.openExternal` in Electron acts essentially like executing arbitrary commands in the OS shell when given custom URI schemes. A denylist can never cover all possible malicious custom protocol handlers registered on a user's system.
+**Prevention:** Always validate URLs using the built-in `URL` parser and enforce a strict **allowlist** of known-safe protocols (e.g., `http:`, `https:`, `mailto:`) before calling `shell.openExternal()`. Any URL failing this allowlist must be blocked and logged.
