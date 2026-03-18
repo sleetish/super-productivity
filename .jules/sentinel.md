@@ -1,0 +1,4 @@
+## 2024-05-18 - Prevent Insecure OS Protocol Handlers
+**Vulnerability:** The Electron main process used `shell.openExternal(url)` without validating the protocol against an allowlist. This enables RCE, arbitrary file access, or other dangerous operations if an attacker can inject malicious protocols (like `file://`, `javascript://`, or other insecure OS-registered protocols) into URLs opened by the app.
+**Learning:** Denylists are inherently insecure for `shell.openExternal` because the OS may have arbitrary custom protocol handlers registered that the app cannot anticipate.
+**Prevention:** All external URLs in the Electron main process must be opened via a centralized function (e.g., `openExternalUrl`) that uses a strict protocol allowlist (e.g., `http:`, `https:`, `mailto:`, `slack:`, `obsidian:`).
