@@ -1,0 +1,4 @@
+## 2024-05-20 - [Arbitrary OS Protocol Execution via shell.openExternal]
+**Vulnerability:** Calls to `shell.openExternal(url)` without validating the protocol of the URL can result in arbitrary OS-level command execution if a malicious URL protocol (e.g. `smb://`, `file://` or custom registered protocols) is opened.
+**Learning:** `shell.openExternal` does more than just open a browser; it delegates to the OS's registered default application for the protocol. Denylists are insufficient because installed applications can register arbitrary, dangerous handlers.
+**Prevention:** Always parse the URL using `new URL(url)` and validate its `.protocol` against a strict allowlist (e.g., `['http:', 'https:', 'mailto:', 'slack:', 'obsidian:']`) before passing it to `shell.openExternal`. Use a centralized wrapper function to enforce this across the codebase.
