@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { PluginManifest } from './plugin-api.model';
+import DOMPurify from 'dompurify';
 
 /**
  * Simplified plugin security service following KISS principles.
@@ -83,14 +84,11 @@ export class PluginSecurityService {
   }
 
   /**
-   * Minimal HTML sanitization - just prevent the worst attacks.
-   * Trust the browser's built-in protections for most things.
+   * Secure HTML sanitization to prevent XSS.
+   * Uses DOMPurify instead of regex as regex replacements are vulnerable to bypasses.
    */
   sanitizeHtml(html: string): string {
-    // Only remove truly dangerous elements
-    return html
-      .replace(/<script[^>]*>.*?<\/script>/gis, '') // No inline scripts
-      .replace(/<iframe[^>]*>.*?<\/iframe>/gis, '') // No nested iframes
-      .replace(/javascript:/gi, '#'); // No javascript: URLs
+    // Safely strip dangerous tags, event handlers, and malicious protocols
+    return DOMPurify.sanitize(html);
   }
 }
