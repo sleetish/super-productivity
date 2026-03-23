@@ -1,0 +1,4 @@
+## 2025-02-14 - [CRITICAL] Insecure URL Handling with shell.openExternal
+**Vulnerability:** The Electron main process opened external URLs directly using `shell.openExternal(url)` without any protocol validation or allowlisting.
+**Learning:** This is a critical security risk as it allows malicious applications to open dangerous protocols (e.g., `file://`, `ftp://`) and execute arbitrary code on the user's system via arbitrary OS protocol handlers. Denylists are insufficient because of the arbitrary nature of OS protocol handlers.
+**Prevention:** Always validate external URLs against a strict allowlist (e.g., `http:`, `https:`, `mailto:`, `slack:`, `obsidian:`) using `new URL(url).protocol` before opening them with `shell.openExternal()`. Never open external URLs without protocol validation.
