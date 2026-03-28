@@ -1,0 +1,4 @@
+## 2023-10-27 - shell.openExternal Protocol Injection
+**Vulnerability:** Electron's `shell.openExternal` was used to directly open arbitrary URLs provided by IPC messages (`IPC.OPEN_EXTERNAL`) and window navigation events. This allows arbitrary protocol handler injection, meaning an attacker could craft `file://` or `javascript:` URLs, or exploit OS-specific custom protocol handlers.
+**Learning:** Denylists are inherently insecure for `shell.openExternal` because it is impossible to predict all arbitrary OS-level custom protocol handlers. The URL parsing must use the built-in `URL` class to ensure an attacker cannot bypass the check with manual string manipulation or malformed URLs.
+**Prevention:** All external URLs in the Electron main process must be opened via `openExternalUrl` which explicitly validates the protocol against a strict allowlist (e.g. `http:`, `https:`, `mailto:`, etc.).
