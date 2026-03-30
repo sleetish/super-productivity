@@ -15,6 +15,7 @@ import { join, normalize } from 'path';
 import { format } from 'url';
 import { IPC } from './shared-with-frontend/ipc-events.const';
 import { readFileSync, stat } from 'fs';
+import { openExternalUrl } from './open-external';
 import { error, log } from 'electron-log/main';
 import { IS_MAC } from './common.const';
 import {
@@ -278,10 +279,7 @@ function initWinEventListeners(app: Electron.App): void {
     const urlObj = new URL(url);
     urlObj.pathname = urlObj.pathname.replace('//', '/');
     const wellFormedUrl = urlObj.toString();
-    const wasOpened = shell.openExternal(wellFormedUrl);
-    if (!wasOpened) {
-      shell.openExternal(wellFormedUrl);
-    }
+    openExternalUrl(wellFormedUrl);
   };
 
   // open new window links in browser
