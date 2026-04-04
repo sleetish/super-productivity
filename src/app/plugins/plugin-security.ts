@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, SecurityContext, inject } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { PluginManifest } from './plugin-api.model';
 
 /**
@@ -10,6 +11,7 @@ import { PluginManifest } from './plugin-api.model';
 })
 export class PluginSecurityService {
   private readonly MAX_PLUGIN_SIZE = 1024 * 1024; // 1MB - be generous
+  private readonly _sanitizer = inject(DomSanitizer);
 
   /**
    * Analyze plugin code and return warnings for user awareness.
@@ -88,9 +90,6 @@ export class PluginSecurityService {
    */
   sanitizeHtml(html: string): string {
     // Only remove truly dangerous elements
-    return html
-      .replace(/<script[^>]*>.*?<\/script>/gis, '') // No inline scripts
-      .replace(/<iframe[^>]*>.*?<\/iframe>/gis, '') // No nested iframes
-      .replace(/javascript:/gi, '#'); // No javascript: URLs
+    return this._sanitizer.sanitize(SecurityContext.HTML, html) || '';
   }
 }
