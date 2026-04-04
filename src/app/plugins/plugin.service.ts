@@ -235,7 +235,10 @@ export class PluginService implements OnDestroy {
 
   private _registerPluginIcon(pluginId: string, iconContent: string): void {
     const iconName = `plugin-${pluginId}-icon`;
-    this._globalThemeService.registerSvgIconFromContent(iconName, iconContent);
+    this._globalThemeService.registerSvgIconFromContent(
+      iconName,
+      this._pluginSecurity.sanitizeHtml(iconContent),
+    );
   }
 
   private _setPluginState(pluginId: string, state: PluginState): void {
