@@ -1,0 +1,4 @@
+## 2025-02-18 - [DOM XSS in Static Electron HTML Overlays]
+**Vulnerability:** A DOM-based Cross-Site Scripting (XSS) vulnerability was found in `src/static/break-reminder-overlay.html`, a static HTML file used by the Electron wrapper. The vulnerability was caused by reading a parameter (`msg`) from the URL hash (`window.location.hash`), decoding it, and assigning it directly to `innerHTML`.
+**Learning:** Static HTML files used as overlays or UI components in Electron (like the break reminder fullscreen blocker) exist outside of Angular's context and its built-in DOM sanitization mechanisms. They require manual security reviews and strict usage of safe properties like `innerText` or `textContent`.
+**Prevention:** Never use `innerHTML` in static HTML files unless the input is explicitly passed through a robust HTML sanitizer (like DOMPurify). Always default to `innerText` or `textContent` for rendering user-controlled or dynamically generated text.
