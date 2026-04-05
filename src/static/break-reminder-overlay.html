@@ -78,7 +78,10 @@
       .map((v) => v.split('='))
       .reduce((pre, [key, value]) => ({ ...pre, [key]: value }), {});
     const msg = hashObj.msg;
-    document.getElementById('msg').innerHTML = decodeURI(msg);
+    // 🛡️ Sentinel: Use innerText instead of innerHTML to prevent DOM-based XSS
+    // This file is rendered in an Electron BrowserWindow and parsing untrusted
+    // input via innerHTML allows arbitrary script execution.
+    document.getElementById('msg').innerText = decodeURI(msg);
     const imgUrl = hashObj.img;
     const time = hashObj.time;
 
