@@ -1,0 +1,4 @@
+## 2026-04-11 - Enforce External URL Allowlist in Electron Main Process
+**Vulnerability:** Arbitrary OS protocol handlers execution via `shell.openExternal`. The `shell.openExternal` API in Electron opens URLs using default OS handlers. Without proper validation, dangerous protocols like `file://`, `javascript:`, or `smb://` can be used to execute arbitrary local files or scripts, leading to Remote Code Execution (RCE).
+**Learning:** Denylists are inherently insecure for `shell.openExternal` due to arbitrary OS protocol handlers. The standard security approach is an explicit allowlist using the `URL` constructor to securely parse and validate the protocol component of user-provided URLs before execution.
+**Prevention:** Always validate external URLs against a strict protocol allowlist (e.g., `http:`, `https:`, `mailto:`, etc.) via the `URL` constructor before calling `shell.openExternal`.
