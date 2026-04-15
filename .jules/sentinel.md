@@ -1,0 +1,4 @@
+## 2026-04-15 - DOM-Based XSS in Static HTML
+**Vulnerability:** `src/static/break-reminder-overlay.html` was rendering user input (the message extracted from the `window.location.hash`) using `innerHTML`.
+**Learning:** Static HTML files used as overlays exist outside Angular's context and its built-in DOM sanitization, making them highly vulnerable to DOM-based XSS when user input is rendered directly.
+**Prevention:** Always use safe rendering APIs like `textContent` or `innerText` instead of `innerHTML` when displaying user-controlled input in vanilla JS scripts, particularly for files outside of Angular.
