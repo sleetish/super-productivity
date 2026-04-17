@@ -78,7 +78,9 @@
       .map((v) => v.split('='))
       .reduce((pre, [key, value]) => ({ ...pre, [key]: value }), {});
     const msg = hashObj.msg;
-    document.getElementById('msg').innerHTML = decodeURI(msg);
+    // 🛡️ Sentinel: Use innerText instead of innerHTML to prevent DOM-based XSS
+    // Static HTML overlays execute outside of Angular's DomSanitizer context.
+    document.getElementById('msg').innerText = decodeURI(msg);
     const imgUrl = hashObj.img;
     const time = hashObj.time;
 
