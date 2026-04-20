@@ -1,0 +1,5 @@
+## 2024-05-18 - Prevent RCE in Electron via arbitrary protocol handler execution
+
+**Vulnerability:** Calling `shell.openExternal(url)` directly with unsanitized/unvalidated external URLs provides an execution vector for arbitrary local protocols (like `file://`, `javascript:`, or OS-specific native handlers) which can be leveraged for Remote Code Execution (RCE).
+**Learning:** Denylists are inherently insecure for `shell.openExternal` due to arbitrary and highly variable OS protocol handlers. Using an allowlist check with the native `URL` constructor prevents bypassing and ensures only safe links are opened. Also `shell.openExternal` returns a Promise in newer Electron versions and should be awaited.
+**Prevention:** All external URLs processed by the Electron main process must be handled via the centralized `openExternalUrl` function in `electron/open-external.ts`, which enforces an explicit allowlist (e.g., `http:`, `https:`, `mailto:`, etc.). Do not call `shell.openExternal` directly elsewhere.
