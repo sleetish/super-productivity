@@ -91,9 +91,11 @@ export const logAdvancedStacktrace = (
     .catch(console.error);
 
 const _cleanHtml = (str: string): string => {
-  const div = document.createElement('div');
-  div.innerHTML = str;
-  return div.textContent || div.innerText || '';
+  // SECURITY: Use DOMParser instead of innerHTML on a detached element
+  // to prevent execution of malicious payloads (e.g., <img src=x onerror=...>)
+  // during assignment before extraction.
+  const doc = new DOMParser().parseFromString(str, 'text/html');
+  return doc.body.textContent || doc.body.innerText || '';
 };
 
 export const createErrorAlert = (
