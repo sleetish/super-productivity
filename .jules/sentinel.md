@@ -1,0 +1,5 @@
+
+## 2024-05-20 - [DOM-Based XSS in Error Handler HTML Stripping]
+**Vulnerability:** A cross-site scripting (XSS) vulnerability existed in `src/app/core/error-handler/global-error-handler.util.ts`. The `_cleanHtml` function, used to strip HTML tags from error messages before displaying them, assigned untrusted input directly to `div.innerHTML`. Even though the `div` was not appended to the DOM, malicious payloads such as `<img src=x onerror=alert(1)>` could still trigger execution when parsed by the browser during assignment.
+**Learning:** Assigning untrusted strings to `.innerHTML` on disconnected DOM nodes is not a safe way to strip HTML tags or extract text, as the browser will still attempt to fetch resources and execute certain inline event handlers during the parsing process.
+**Prevention:** Use `new DOMParser().parseFromString(str, 'text/html').body.textContent` instead of `.innerHTML` to safely parse HTML and extract text content without triggering resource loading or script execution.

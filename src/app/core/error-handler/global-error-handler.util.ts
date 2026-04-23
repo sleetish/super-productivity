@@ -91,9 +91,9 @@ export const logAdvancedStacktrace = (
     .catch(console.error);
 
 const _cleanHtml = (str: string): string => {
-  const div = document.createElement('div');
-  div.innerHTML = str;
-  return div.textContent || div.innerText || '';
+  // Use DOMParser to prevent XSS execution during parsing
+  const parsed = new DOMParser().parseFromString(str, 'text/html');
+  return parsed.body.textContent || '';
 };
 
 export const createErrorAlert = (
