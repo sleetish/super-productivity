@@ -90,10 +90,19 @@ export const logAdvancedStacktrace = (
     })
     .catch(console.error);
 
+const _escapeHtml = (val: unknown): string => {
+  const str = String(val ?? '');
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+};
+
 const _cleanHtml = (str: string): string => {
-  const div = document.createElement('div');
-  div.innerHTML = str;
-  return div.textContent || div.innerText || '';
+  const doc = new DOMParser().parseFromString(str, 'text/html');
+  return doc.body.textContent || doc.body.innerText || '';
 };
 
 export const createErrorAlert = (
@@ -115,10 +124,10 @@ export const createErrorAlert = (
   errorAlert.style.maxHeight = '100vh';
   errorAlert.innerHTML = `
     <div id="error-alert-inner-wrapper">
-    <h2 style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 2px;">${errEscaped}<h2>
-    <p><a href="${githubUrl}" class="github-issue-urlX" target="_blank">! Please copy & report !</a></p>
+    <h2 style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 2px;">${_escapeHtml(errEscaped)}<h2>
+    <p><a href="${_escapeHtml(githubUrl)}" class="github-issue-urlX" target="_blank">! Please copy & report !</a></p>
     <!-- second error is needed, because it might be too long -->
-    ${typeof origErr === 'object' && origErr && 'additionalLog' in origErr ? `<pre style="line-height: 1; font-size: 11px;">${origErr.additionalLog}</pre>` : ''}
+    ${typeof origErr === 'object' && origErr && 'additionalLog' in origErr ? `<pre style="line-height: 1; font-size: 11px;">${_escapeHtml((origErr as any).additionalLog)}</pre>` : ''}
 
     <div id="error-fetching-info-wrapper">
       <div>Trying to load more info...</div>
@@ -126,8 +135,8 @@ export const createErrorAlert = (
     </div>
 
     <pre id="stack-trace"
-         style="line-height: 1.3; text-align: left; max-height: 240px; font-size: 12px; overflow: auto;">${stackTrace}</pre>
-    <pre style="line-height: 1.3; font-size: 12px;">${getSimpleMeta()}</pre>
+         style="line-height: 1.3; text-align: left; max-height: 240px; font-size: 12px; overflow: auto;">${_escapeHtml(stackTrace)}</pre>
+    <pre style="line-height: 1.3; font-size: 12px;">${_escapeHtml(getSimpleMeta())}</pre>
     </div>
   `;
 
