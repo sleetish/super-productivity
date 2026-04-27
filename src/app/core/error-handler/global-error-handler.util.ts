@@ -91,9 +91,7 @@ export const logAdvancedStacktrace = (
     .catch(console.error);
 
 const _cleanHtml = (str: string): string => {
-  const div = document.createElement('div');
-  div.innerHTML = str;
-  return div.textContent || div.innerText || '';
+  return new DOMParser().parseFromString(str, 'text/html').body.textContent || '';
 };
 
 export const createErrorAlert = (
