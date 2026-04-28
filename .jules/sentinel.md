@@ -1,0 +1,4 @@
+## 2024-05-18 - DOM-Based XSS in Static Electron Overlays
+**Vulnerability:** URL parameters were extracted via `window.location.hash` and directly assigned to `element.innerHTML` in a static HTML file used as an overlay in the Electron app. This allowed arbitrary JavaScript execution if an attacker could control the URL hash passed to the window.
+**Learning:** Static HTML files located in directories like `src/static/` exist entirely outside the Angular framework. Consequently, they do not benefit from Angular`s built-in DOM sanitization or template security. Standard frontend security practices apply directly here.
+**Prevention:** Always use safe properties like `.innerText` or `.textContent` instead of `.innerHTML` when injecting unsanitized user input (including URL hashes and parameters) into the DOM, especially in plain HTML files that bypass framework security.
