@@ -1,0 +1,4 @@
+## 2026-05-01 - Prevent Arbitrary Protocol Execution in Electron `shell.openExternal`
+**Vulnerability:** The Electron application passed arbitrary URLs to `shell.openExternal` without validating the URL protocol. This could allow an attacker to execute arbitrary OS commands or exploit other protocol handlers registered on the system.
+**Learning:** `shell.openExternal` uses OS-level protocol handlers, meaning that an attacker who can control the URL could potentially execute arbitrary code or commands by using unusual protocol handlers. Denylisting is not effective because protocols vary per operating system.
+**Prevention:** Always validate URLs against a strict allowlist of known-safe protocols (like `http:`, `https:`, `mailto:`, etc.) before passing them to `shell.openExternal`. Parse the URL with `new URL()` to correctly extract the protocol.
