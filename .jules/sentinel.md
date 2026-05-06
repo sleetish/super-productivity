@@ -1,0 +1,4 @@
+## 2024-05-06 - DOM-based XSS in Electron Break Reminder Overlay
+**Vulnerability:** The static HTML file `src/static/break-reminder-overlay.html`, used as an overlay in Electron, rendered user input from the URL hash (`window.location.hash`) directly into the DOM using `innerHTML`. This allowed arbitrary JavaScript execution if a malicious payload was passed via the URL hash, resulting in a DOM-based Cross-Site Scripting (XSS) vulnerability.
+**Learning:** Static HTML files outside Angular's context bypass built-in DOM sanitization mechanisms. Passing untrusted data (like URL hashes) into sinks like `innerHTML` in these environments is highly risky.
+**Prevention:** To prevent DOM-based XSS in such static HTML files, always use safe sinks like `innerText` or `textContent` instead of `innerHTML` when rendering user input.
