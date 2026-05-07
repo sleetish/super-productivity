@@ -1,0 +1,4 @@
+## 2024-05-15 - DOM-based XSS in Electron Overlays
+**Vulnerability:** DOM-based XSS via user input (URL hash fragment) in static HTML overlays (`src/static/*.html`). User-controlled message data from `window.location.hash` was inserted directly into the DOM using `.innerHTML`.
+**Learning:** Static HTML files used for Electron UI overlays sit completely outside Angular's rendering context, meaning they bypass Angular's built-in DOM sanitization mechanisms. While standard XSS via URL hashes is typically harder to exploit remotely without proper routing, Electron provides additional vectors (such as inter-process communication passing malformed data) that increase the risk.
+**Prevention:** Always use `.textContent` or `.innerText` when inserting unstrusted strings into the DOM in static HTML scripts, rather than `.innerHTML`.
