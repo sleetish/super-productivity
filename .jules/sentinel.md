@@ -1,0 +1,7 @@
+## 2026-05-08 - [CRITICAL] Prevent OS Protocol Handler Vulnerabilities in Electron
+
+**Vulnerability:** The application was passing external URLs directly to `shell.openExternal` without validating the URL protocol. This is extremely dangerous because `shell.openExternal` uses the host OS's default protocol handlers. An attacker could craft a malicious link using a custom scheme (e.g., `smb://`, `file://`, `calculator://`, or arbitrary app schemes) that could execute arbitrary code, leak NTLM hashes, or launch local applications.
+
+**Learning:** Denylists are inherently ineffective for `shell.openExternal` due to the vast and unpredictable number of protocol handlers registered across different operating systems and installed applications. Any protocol not strictly known to be safe must be blocked. The issue was exacerbated by treating `shell.openExternal` as a synchronous boolean check, rather than correctly handling the returned asynchronous Promise.
+
+**Prevention:** Always validate URLs against a strict allowlist of known safe protocols (e.g., `http:`, `https:`, `mailto:`, `slack:`, etc.) before passing them to `shell.openExternal`. Centralize this logic into a dedicated wrapper function (e.g., `openExternalUrl`) and enforce its use throughout the codebase. Handle the asynchronous result of `shell.openExternal` appropriately with `.catch()`.
