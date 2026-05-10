@@ -78,7 +78,7 @@
       .map((v) => v.split('='))
       .reduce((pre, [key, value]) => ({ ...pre, [key]: value }), {});
     const msg = hashObj.msg;
-    document.getElementById('msg').innerHTML = decodeURI(msg);
+    document.getElementById('msg').innerText = decodeURI(msg);
     const imgUrl = hashObj.img;
     const time = hashObj.time;
 
