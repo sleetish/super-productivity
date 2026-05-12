@@ -1,0 +1,4 @@
+## 2025-02-20 - [DOM XSS in Break Reminder Overlay]
+**Vulnerability:** A DOM-based Cross-Site Scripting (XSS) vulnerability existed in `src/static/break-reminder-overlay.html`. The script was taking the `msg` parameter directly from the URL hash (`window.location.hash`) and assigning it directly to `document.getElementById('msg').innerHTML = decodeURI(msg);` without sanitization.
+**Learning:** Static HTML files outside Angular context don't get the benefit of Angular's built-in DOM sanitization or XSS protection mechanisms. Developer might have used `innerHTML` believing the hash is a safe source.
+**Prevention:** Always use `textContent` (or `innerText`) instead of `innerHTML` when displaying user input or URL parameters in static HTML files, unless explicit sanitization via a known safe library (e.g. DOMPurify) is performed.
