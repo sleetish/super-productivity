@@ -1,0 +1,4 @@
+## 2026-05-13 - DOM-based XSS via Disconnected Node Assignment
+**Vulnerability:** Assigning untrusted HTML string to `innerHTML` on a disconnected DOM node (e.g., `document.createElement('div').innerHTML = untrustedString`) executes certain malicious payloads immediately (like `<img src=x onerror=alert(1)>`), even if the node is never appended to the document body.
+**Learning:** This is a surprising but documented security gap. It occurs because the browser engine parses and attempts to load resources like images as soon as they are assigned to the DOM via `innerHTML`, which triggers their `onerror` execution immediately.
+**Prevention:** To safely strip HTML tags from a string without risk of executing embedded malicious payloads, use `new DOMParser().parseFromString(str, 'text/html').body.textContent` instead of creating a temporary div and assigning `innerHTML`.
