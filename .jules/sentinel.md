@@ -1,0 +1,4 @@
+## 2024-05-14 - Fix Arbitrary Protocol Execution via shell.openExternal
+**Vulnerability:** Electron's `shell.openExternal` was called without validating the protocol schema, both from deep link handling in `main-window.ts` and through the `IPC.OPEN_EXTERNAL` channel from the renderer.
+**Learning:** Denylists are inherently insecure for `shell.openExternal` due to the unpredictable number of potentially dangerous arbitrary OS protocol handlers installed (e.g. `file:`, `javascript:`, `vbscript:`, malicious custom protocols). Additionally, in modern Electron versions, `shell.openExternal` returns a Promise which must be handled.
+**Prevention:** To prevent security vulnerabilities, all external URLs in the Electron main process must be opened via a centralized wrapper function that validates protocols against a strict allowlist (e.g., http:, https:, mailto:, etc.) before passing the URL to `shell.openExternal`.
