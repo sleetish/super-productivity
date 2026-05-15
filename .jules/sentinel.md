@@ -1,0 +1,4 @@
+## 2025-05-15 - DOM-based XSS via innerHTML assignments
+**Vulnerability:** Untrusted user input and strings were assigned to `innerHTML` either on live DOM nodes (e.g., `#msg` in `break-reminder-overlay.html` from URL hashes) or disconnected elements (e.g., `div` in `_cleanHtml` to strip tags).
+**Learning:** Even disconnected DOM elements (`document.createElement('div')`) can execute scripts (like `img onerror` events) when malformed or malicious HTML is assigned to their `innerHTML`. Relying on regex for sanitization or `innerHTML` for text extraction is fundamentally unsafe.
+**Prevention:** Always use `textContent` (or `innerText`) to safely render plain text from untrusted sources. When you specifically need to strip HTML tags from a string without risk of execution, use `new DOMParser().parseFromString(str, 'text/html').body.textContent`.
