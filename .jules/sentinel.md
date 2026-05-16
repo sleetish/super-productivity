@@ -1,0 +1,4 @@
+## 2026-05-16 - DOM-based XSS via innerHTML in non-Angular/disconnected contexts
+**Vulnerability:** Static HTML files (like `src/static/break-reminder-overlay.html`) and disconnected DOM elements used for sanitization (like `div.innerHTML = str` in `global-error-handler.util.ts`) are vulnerable to XSS.
+**Learning:** These contexts exist outside of Angular's built-in DOM sanitization mechanisms. Setting `innerHTML` directly with user input in these files bypasses the usual protections. In `global-error-handler.util.ts`, the temporary assignment of a string to `div.innerHTML` in order to strip tags executed event handlers.
+**Prevention:** Always use `innerText` or `textContent` to inject user input in static files or custom utilities, or `new DOMParser().parseFromString(str, 'text/html').body.textContent` to safely strip tags without triggering event execution. Avoid any temporary `innerHTML` assignments.
