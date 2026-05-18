@@ -1,0 +1,4 @@
+## 2026-05-18 - DOM-based XSS via innerHTML in static overlays and detached DOM elements
+**Vulnerability:** Static HTML overlays (like `src/static/break-reminder-overlay.html`) parsed unsafe URL parameters and assigned them directly to `innerHTML`. In `src/app/core/error-handler/global-error-handler.util.ts`, arbitrary HTML text was cleaned by assigning it to a detached div's `innerHTML`, triggering execution of malicious image `onerror` handlers.
+**Learning:** Even detached elements in older environments or static HTML files outside the Angular context can execute XSS if user input flows into `innerHTML`.
+**Prevention:** Use `textContent` instead of `innerHTML` for static text assignments. To safely extract text from HTML strings, use `new DOMParser().parseFromString(str, 'text/html').body.textContent` rather than a detached div.
