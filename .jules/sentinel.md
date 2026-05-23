@@ -1,0 +1,4 @@
+## 2024-05-24 - DOM-based XSS in Static HTML Overlays
+**Vulnerability:** A DOM-based XSS vulnerability was identified in `src/static/break-reminder-overlay.html`. The script extracted a `msg` parameter directly from the URL hash and inserted it into the DOM using `element.innerHTML = decodeURI(msg)`.
+**Learning:** Static HTML files used as overlays (like in Electron) operate outside Angular's context and its built-in DOM sanitization mechanisms. Relying on `innerHTML` for displaying user-controlled data in these files is highly dangerous, as it allows arbitrary script execution if the input is manipulated.
+**Prevention:** Always use `element.textContent` or `element.innerText` instead of `innerHTML` when rendering user input in plain HTML files. This ensures the browser treats the input strictly as text, neutralizing any potential malicious script execution.

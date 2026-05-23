@@ -78,7 +78,8 @@
       .map((v) => v.split('='))
       .reduce((pre, [key, value]) => ({ ...pre, [key]: value }), {});
     const msg = hashObj.msg;
-    document.getElementById('msg').innerHTML = decodeURI(msg);
+    // SECURITY: Use textContent instead of innerHTML to prevent DOM-based XSS attacks via URL hash
+    document.getElementById('msg').textContent = decodeURI(msg);
     const imgUrl = hashObj.img;
     const time = hashObj.time;
 
