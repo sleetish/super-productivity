@@ -7,7 +7,6 @@ import {
   Menu,
   MenuItemConstructorOptions,
   nativeTheme,
-  shell,
 } from 'electron';
 import { errorHandlerWithFrontendInform } from './error-handler-with-frontend-inform';
 import * as path from 'path';
@@ -17,6 +16,7 @@ import { IPC } from './shared-with-frontend/ipc-events.const';
 import { readFileSync, stat } from 'fs';
 import { error, log } from 'electron-log/main';
 import { IS_MAC } from './common.const';
+import { openExternalUrl } from './open-external';
 import {
   destroyOverlayWindow,
   hideOverlayWindow,
@@ -274,14 +274,8 @@ export const setWasMaximizedBeforeHide = (value: boolean): void => {
 // eslint-disable-next-line prefer-arrow/prefer-arrow-functions
 function initWinEventListeners(app: Electron.App): void {
   const openUrlInBrowser = (url: string): void => {
-    // needed for mac; especially for jira urls we might have a host like this www.host.de//
-    const urlObj = new URL(url);
-    urlObj.pathname = urlObj.pathname.replace('//', '/');
-    const wellFormedUrl = urlObj.toString();
-    const wasOpened = shell.openExternal(wellFormedUrl);
-    if (!wasOpened) {
-      shell.openExternal(wellFormedUrl);
-    }
+    // openExternalUrl already handles validation, well-formed URL formatting, and promises
+    openExternalUrl(url);
   };
 
   // open new window links in browser
