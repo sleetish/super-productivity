@@ -1,0 +1,4 @@
+## 2025-05-25 - Prevent Arbitrary OS Protocol Execution via allowlisted shell.openExternal
+**Vulnerability:** The application was passing external URLs directly to `shell.openExternal` without validating the protocol. The OS handles protocols that can launch applications and run arbitrary code if a malicious protocol string is passed.
+**Learning:** `shell.openExternal` is dangerous with arbitrary protocols. The URL's protocol must be allowlisted before being passed, because denylists are inherently insecure for `shell.openExternal` due to arbitrary OS protocol handlers.
+**Prevention:** All external URL openings in the Electron main process must be routed through the `openExternalUrl` function in `electron/open-external.ts`, which validates the URL against a strict protocol allowlist using `electron/url-validator.ts`.
