@@ -1,0 +1,4 @@
+## 2024-05-27 - DOM-based XSS via `innerHTML` usage
+**Vulnerability:** Found two instances of DOM-based XSS. First, in `src/static/break-reminder-overlay.html`, URL hash parameters were written directly to the DOM using `innerHTML`. Second, in `src/app/core/error-handler/global-error-handler.util.ts`, untrusted error strings were assigned to `div.innerHTML` to strip tags.
+**Learning:** Assigning untrusted input to `innerHTML`, even on disconnected DOM nodes created for utility purposes like tag stripping, can execute malicious scripts (e.g., `<img src=x onerror=alert(1)>`). Using `innerHTML` for URL parameters allows execution of XSS payloads through crafted links.
+**Prevention:** Avoid `innerHTML` whenever dealing with user input or external data. For rendering text, use `textContent` or `innerText`. For stripping HTML tags from a string without executing embedded scripts, use `new DOMParser().parseFromString(str, 'text/html').body.textContent`.
