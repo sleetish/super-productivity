@@ -7,9 +7,7 @@ import {
   MatDialogContent,
   MatDialogTitle,
 } from '@angular/material/dialog';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DialogButtonCfg, DialogCfg } from '../../plugin-api.model';
-import { PluginSecurityService } from '../../plugin-security';
 import { TranslateService } from '@ngx-translate/core';
 import { T } from '../../../t.const';
 import { PluginLog } from '../../../core/log';
@@ -22,14 +20,11 @@ import { PluginLog } from '../../../core/log';
     </div>
 
     <mat-dialog-content>
-      @if (sanitizedContent) {
-        <div [innerHTML]="sanitizedContent"></div>
+      @if (dialogData.htmlContent) {
+        <div [innerHTML]="dialogData.htmlContent"></div>
       } @else {
         <div>
-          {{
-            dialogData.htmlContent ||
-              _translateService.instant(T.PLUGINS.NO_CONTENT_PROVIDED)
-          }}
+          {{ _translateService.instant(T.PLUGINS.NO_CONTENT_PROVIDED) }}
         </div>
       }
     </mat-dialog-content>
@@ -72,12 +67,9 @@ import { PluginLog } from '../../../core/log';
 })
 export class PluginDialogComponent {
   private readonly _dialogRef = inject(MatDialogRef<PluginDialogComponent>);
-  private readonly _sanitizer = inject(DomSanitizer);
-  private readonly _pluginSecurity = inject(PluginSecurityService);
   readonly _translateService = inject(TranslateService);
 
   readonly dialogData: DialogCfg & { title?: string };
-  readonly sanitizedContent: SafeHtml | null = null;
   readonly T = T;
   readonly defaultButtons: DialogButtonCfg[] = [
     {
@@ -90,13 +82,6 @@ export class PluginDialogComponent {
 
   constructor() {
     this.dialogData = this.data;
-
-    // Sanitize HTML content if provided
-    if (this.data.htmlContent) {
-      this.sanitizedContent = this._sanitizer.bypassSecurityTrustHtml(
-        this._pluginSecurity.sanitizeHtml(this.data.htmlContent),
-      );
-    }
   }
 
   async onButtonClick(button: DialogButtonCfg): Promise<void> {

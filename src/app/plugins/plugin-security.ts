@@ -81,16 +81,4 @@ export class PluginSecurityService {
 
     return descriptions;
   }
-
-  /**
-   * Minimal HTML sanitization - just prevent the worst attacks.
-   * Trust the browser's built-in protections for most things.
-   */
-  sanitizeHtml(html: string): string {
-    // Only remove truly dangerous elements
-    return html
-      .replace(/<script[^>]*>.*?<\/script>/gis, '') // No inline scripts
-      .replace(/<iframe[^>]*>.*?<\/iframe>/gis, '') // No nested iframes
-      .replace(/javascript:/gi, '#'); // No javascript: URLs
-  }
 }
